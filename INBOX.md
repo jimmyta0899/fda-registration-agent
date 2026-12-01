@@ -4,7 +4,7 @@
 
 ## Task 1 · 把本地项目推到 main 分支
 
-- 把本地 FDA 项目的全部文件推到 `main` 分支（仓库现在是空的，这是第一次推送）。
+- 把本地 FDA 项目的全部文件推到 `main` 分支。**注意：`main` 上已有一个初始 README 提交（Muse 建分支时放的），先 `git pull origin main` 拿到它，再把本地文件加上去一起推**，不要直接推（会被拒）也不要 force push。
 - 推送按顺序试，每种只试一次，失败记下报错原文再试下一种，不要同一种方法反复试：(1) HTTPS + PAT git push；(2) SSH key（沙箱里有 key 才试）；(3) GitHub CLI `gh`（已登录才试）。三种都失败就停下，在 STATUS 写 BLOCKED + 三种报错原文，等 Muse 定新办法。
 - PAT 用法：细粒度 PAT 只给这一个仓库，Bearer header 或 URL 内嵌 `x-access-token`，只在内存里用、输出打码；绝不写进任何文件、commit、STATUS.md。
 - "推了"以 GitHub 上真的出现 `main` 分支为准（Muse 用 `git ls-remote` 核验），本地 commit SHA 不是证据。
