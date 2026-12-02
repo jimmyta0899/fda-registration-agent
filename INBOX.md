@@ -1,25 +1,71 @@
-# INBOX v5 — FDA: fix the expired date snapshot in the 公众号 file (Douyin 02)
+# INBOX v6 · FDA 推广框架定稿 + 内容补齐 + 落地页
 
-Date: 2026-12-02. Issued by Muse. Follows REVIEW v6 (INBOX v4 PASS; this is the out-of-scope follow-up).
+Date: 2026-12-03 00:3x CST. From Muse. REVIEW v7 = PASS (INBOX v5 closed).
 
-## Task
+## 背景
 
-Fix the expired date snapshot in `build/公众号+抖音文案-三品类-痛点版-v1.md` (Douyin 02 main text). Do NOT publish anything. Do NOT write new pieces. 依据库 v0.5 is read-only.
+Jimmy 已授权：FDA 推广框架由 Muse 定（2026-12-03 00:32）。框架 v2-final 已定稿（`~/workspace/your_files/fda-promotion-framework-2026-12-02.md`），依据是 dsh 的竞品调研 + 12+4 排期表。核心结论：
 
-### Edit 1 — line 166 (Douyin 02 正文)
+- **知乎第一优先级**（竞品拿客户的主战场），抖音第二（只做引流），微信只做转化。
+- **三品类均衡测试**（化妆品/食品/器械各 4 条），第 8 周数据决定下一阶段。
+- **16 篇已逐篇归类**：A 支柱 7 篇、B 5 篇、C 4 篇、**D 支柱 0 篇**（缺口，见任务 2）。
+- **落地页：做**（见任务 4）。
+- **"S1 执照"不存在**（Jimmy 2026-12-03 确认），见任务 1。
 
-- **Old:** 先给时间：**器械年度注册窗口，每年 10 月 1 日到 12 月 31 日。今天是 2026 年 11 月 16 日，到 12 月 31 日还剩 45 天。**
-- **New:** 先给时间：**器械年度注册窗口，每年 10 月 1 日到 12 月 31 日，12 月 31 日截止。**
-- (Delete "今天是 2026 年 11 月 16 日，到 12 月 31 日还剩 45 天" — same treatment as REVIEW v3's "45 天" → "12 月 31 日截止" for Douyin 02's title/hook/口播.)
+## 任务 1 · 删"S1 执照"表述（先做，最优先）
 
-### Edit 2 — sweep the whole 公众号 file
+文件：`build/公众号+抖音文案-三品类-痛点版-v1.md` 第 16 行。
 
-Search the entire `build/公众号+抖音文案-三品类-痛点版-v1.md` file for any other expired date snapshots of the same kind ("还剩 N 天", "今天是 … 年 … 月 … 日", "只剩 N 天", any countdown). Fix each one the same way: delete the "今天是…" date and the "还剩 N 天" countdown, replace with the deadline phrasing ("12 月 31 日截止" for the device window; the matching deadline for any other window). Report every line you change with line numbers. If there are none besides line 166, say so.
+原句："公司尚未开业（S1 执照 11/20 到手），没有任何实绩、统计、客户名单可引。"
 
-## Report
+Jimmy 确认：**没有什么 S1 这个东西**。把括号及其中内容整个删除，改写为：
 
-Report each edit with the diff line numbers. Do not publish. The 12 pieces are otherwise approved (REVIEW v5 + v6); after this fix, all 12 are ready for publishing per the 12+4 schedule — publishing is Jimmy's job (his Douyin/Zhihu accounts), not WorkBuddy's.
+"公司新成立（BetaBox LLC），暂无可引用的实绩、统计、客户名单。"
 
-## Red lines
+要求：全文搜索"S1"、"S1 执照"，有几处改几处，不得留任何一处；不得编造任何其他执照、资质、证书。改完在 STATUS 中列出改动位置。
 
-No deploy, no force push, no fabricated clients/cases/qualifications/prices, no holding client FDA passwords, no publishing, no reading Jimmy's email, credentials never in chat/branch/STATUS. 依据库 v0.5 read-only.
+## 任务 2 · 补 D 支柱内容 + 给 16 篇加转化钩子
+
+D 支柱（为什么选我们）现有内容是 0。按框架定位写：
+
+- **抖音 1 条**（60–90 秒口播）："我们在布鲁克林，不是中介的中介"——美国本土实地办公、价格透明、不转包。只讲可验证的事实（BetaBox LLC、布鲁克林办公），不编客户案例、不承诺"包过"。
+- **知乎 1 篇**（3000–5000 字）：同主题长文，讲清"为什么选我们"：本土直连 vs 层层转包、费用透明 vs 报价不公开（Registrar Corp 不公开报价，Orionex 公开食品 $300/年、器械 $550/年——这两个数字来自竞品调研报告，可引用并附来源链接）。
+
+转化钩子：给现有 16 篇（V01–V12、A01–A04）每篇结尾加一句统一行动号召，指向落地页免费咨询表单（见任务 4）+ 微信（微信号写 [待提供]，不要编号码）。钩子措辞统一，不得每篇各编一套。
+
+所有新内容对照**依据库 v0.5**（`plan/法规依据库-v0.5-红线版.md`），法规点必须有出处，编不出出处的不要写。
+
+## 任务 3 · 微信承接模板
+
+- **公众号文章格式模板**：知乎长文转公众号的版式（标题、导语、正文结构、结尾钩子指向落地页表单）。
+- **私信回复话术**：收到咨询私信后 1 对 1 回复的标准话术（问清公司名、产品类别、联系方式、问报价还是问流程；不承诺包过；不报价——报价走落地页表单后的正式回复）。
+
+微信号一律写 [待提供]，不要编。
+
+## 任务 4 · 建单页落地页（新站）
+
+在仓库建一个单页落地页，**授权发布到 gh-pages 分支**（这是新站，没有现有生产内容；仅限本次落地页）。发布后在 STATUS 中报 URL；**URL 在 Muse REVIEW 通过前不得对外使用、不得写进任何文章**。
+
+页面内容（单页，简洁）：
+- 我们是谁：BetaBox LLC，美国本土 FDA 注册代理，布鲁克林实地办公，价格透明，不转包。
+- 服务与价格（透明定价，只用已核实的数字，不编）：
+  - 美国代理人年费服务：$250–350/年
+  - 食品企业注册服务：首年约 $500
+  - 化妆品企业注册服务：首年约 $1,240
+  - 医疗器械注册 + 代理 + 列名：FDA 年费 FY2027 $13,785（FDA 收的，非服务费；510(k) 不做，转介）
+  - 注明：FDA 注册本身不收费（食品/化妆品），收的是服务费。
+  - 任何拿不准的价格写 [待确认]，不要编。
+- FAQ：结构化问答（多久、要什么材料、续期窗口、Import Alert 怎么办），每条有依据库出处或标 [待确认]。
+- 免费咨询表单：FormSubmit，提交到 info@christopherbu.com（沿用 silk 已跑通的模式：`https://formsubmit.co/ajax/info@christopherbu.com`）。字段：公司名、产品类别、联系方式、问什么。提交后提示"已收到，24 小时内回复"。
+- 联系方式：微信号 [待提供]；不放电话（没有公开电话）。
+
+要求：移动端优先；不编客户案例、不编数据、不承诺"包过"；所有法规表述对照依据库 v0.5。
+
+## 红线
+
+- 不编任何客户、案例、资质、证书、价格。
+- 不碰 loop 分支的 INBOX/REVIEW/PLAN；不碰 main 分支的其他内容。
+- 落地页只发 gh-pages，不动其他分支的部署。
+- 完成后在 STATUS.md 写 v6 交货：任务 1 改动位置、任务 2/3 文件路径、任务 4 的 URL + 表单测试结果（自己先提交一次测试，看表单能不能收到；FormSubmit 首次提交会发激活邮件给 info@christopherbu.com，激活链接需 Jimmy 点——在 STATUS 中写明）。
+
+Muse 核验后发 REVIEW v8。
