@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美国 FDA 注册代理｜布鲁克林实地办公｜BetaBox LLC</title>
+<meta name="description" content="美国本土 FDA 注册代理，布鲁克林实地办公，中文服务，明码标价，24 小时内回复。食品、化妆品、医疗器械注册与美代服务。">
+<!--
+  落地页 v1 · 2026-12-03 · 依 INBOX v6 任务 4
+  - 价格口径：$250 起（美代年费，拆分计价）；食品首年约 $500；化妆品首年约 $1,240；器械 FDA 年费 FY2027 $13,785（客户直付 FDA），服务费 [待确认]
+  - 表单：FormSubmit AJAX → info@christopherbu.com，仅 4 个可见字段
+  - 发布：gh-pages；URL 在 Muse REVIEW 通过前不得对外使用、不得写进任何文章
+-->
+<style>
+  :root{
+    --ink:#111418;
+    --muted:#5b6572;
+    --line:#e3e7ec;
+    --bg:#ffffff;
+    --soft:#f6f8fa;
+    --accent:#0b4f8a;
+    --accent-ink:#ffffff;
+    --warn:#a63b1f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  a{color:var(--accent)}
+  header{padding:22px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .brand b{font-size:18px;letter-spacing:.3px}
+  .brand span{color:var(--muted);font-size:14px}
+  .hero{padding:64px 0 44px}
+  .eyebrow{
+    display:inline-block;font-size:13px;letter-spacing:.12em;color:var(--accent);
+    border:1px solid #cfe0ef;background:#f3f8fc;border-radius:999px;padding:4px 12px;margin-bottom:22px
+  }
+  h1{font-size:clamp(30px,5.2vw,46px);line-height:1.28;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--warn)}
+  .lede{font-size:clamp(17px,2.2vw,20px);color:#2b333d;max-width:760px;margin:0 0 14px}
+  .chain{color:var(--muted);font-size:15.5px;max-width:780px}
+  .cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:30px}
+  .btn{
+    display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+    padding:14px 26px;border-radius:8px;font-size:16.5px;font-weight:600;border:0;cursor:pointer
+  }
+  .btn:hover{background:#093f6e}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid #b9d0e3}
+  .note{color:var(--muted);font-size:14px}
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:40px 0 0;
+    padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)
+  }
+  .stat b{display:block;font-size:26px;line-height:1.2}
+  .stat span{color:var(--muted);font-size:14px}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(22px,3.2vw,28px);margin:0 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 26px;font-size:15.5px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:#3a434e;font-size:15px}
+  table{width:100%;border-collapse:collapse;font-size:15.5px}
+  th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:#2b333d;background:var(--soft);font-size:14px;letter-spacing:.02em}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+  .hint{font-size:14px;color:var(--muted);margin-top:14px}
+  .tag{display:inline-block;font-size:12px;color:#7a5a00;background:#fff7dd;border:1px solid #f0dfae;border-radius:4px;padding:1px 7px;margin-left:6px}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  details summary{cursor:pointer;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"＋";color:var(--accent);margin-right:10px;font-weight:400}
+  details[open] summary::before{content:"－"}
+  details .a{padding:12px 0 4px 26px;color:#333c47;font-size:15.5px}
+  details .a p{margin:0 0 10px}
+  .src{font-size:13px;color:var(--muted);word-break:break-all}
+  form{display:grid;gap:14px;max-width:640px}
+  label{display:block;font-size:14px;color:#39424d;margin-bottom:6px}
+  input,select,textarea{
+    width:100%;padding:12px 13px;border:1px solid #cfd6de;border-radius:8px;
+    font:inherit;font-size:16px;background:#fff;color:var(--ink)
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid #b9d0e3;border-color:var(--accent)}
+  textarea{min-height:110px;resize:vertical}
+  .ok,.err{display:none;padding:14px 16px;border-radius:8px;font-size:15px}
+  .ok{background:#eef7ee;border:1px solid #c9e2c9;color:#1e5b1e}
+  .err{background:#fdf0ec;border:1px solid #f0cfc4;color:#7d2c15}
+  footer{padding:40px 0 60px;color:var(--muted);font-size:13.5px}
+  footer p{margin:0 0 10px}
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr;gap:14px}
+    section{padding:44px 0}
+    th:nth-child(3),td:nth-child(3){display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap brand">
+    <b>BetaBox LLC</b>
+    <span>美国 FDA 注册代理 · 纽约布鲁克林</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">美国本土 · 布鲁克林实地办公 · 中文服务</div>
+    <h1>货被扣在港口，<br><em>钱和订单一起丢。</em></h1>
+    <p class="lede">
+      美国本土的 FDA 注册代理，布鲁克林实地办公，中文服务，明码标价，24 小时内回复。
+    </p>
+    <p class="chain">
+      这不是吓人，是一条常见的连锁反应：货被拒入境 → 没有宽限期 → 须重新注册 → 进进口警示 → 仓储滞期费自己付 → 买家和平台暂停订单。
+      链条上每一环，都从同一个地方开始——<strong>注册状态没人盯，函件没人收。</strong>
+    </p>
+    <div class="cta-row">
+      <a class="btn" href="#consult">免费查一次注册状态</a>
+      <a class="btn ghost" href="#price">先看价格</a>
+      <span class="note">表单四项，24 小时内回复</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>24 小时</b><span>函件与咨询，承诺内回复</span></div>
+      <div class="stat"><b>0 转包</b><span>你的美代就是我们，不经第三方</span></div>
+      <div class="stat"><b>47,635 家</b><span>FDA 一轮双年度续期后从注册库移除的食品设施（降幅超 20%）</span></div>
+    </div>
+  </div>
+
+  <section id="who">
+    <div class="wrap">
+      <h2>我们是谁</h2>
+      <p class="sub">不是"中介的中介"，是那个真正在布鲁克林收函件的人。</p>
+      <div class="grid">
+        <div class="card">
+          <h3>美国本土实体</h3>
+          <p>BetaBox LLC，美国注册公司，布鲁克林实地办公。FDA 系统里填的地址，是我们能实际收件的地址。</p>
+        </div>
+        <div class="card">
+          <h3>不转包</h3>
+          <p>函件到我们办公室，我们拆开看、我们转给你。不经过二级代理，不存在"我再帮你问一下"。</p>
+        </div>
+        <div class="card">
+          <h3>价格透明</h3>
+          <p>拆分计价，不打包。FDA 收的费用与我们收的服务费分开列，加项单独标价，不默认搭售。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <h2>服务与价格</h2>
+      <p class="sub">下面每一项都写清"谁收的"。FDA 注册本身不收费（食品／化妆品），你付的是服务费；器械年费是政府收的，客户直付 FDA。</p>
+      <table>
+        <thead>
+          <tr><th>服务</th><th>价格</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>美国代理人年费</td>
+            <td class="num">$250 起</td>
+            <td>拆分计价，不打包成一口价。含美国实体地址、函件转达、续期提醒；响应增强包与平台合规包另计。</td>
+          </tr>
+          <tr>
+            <td>食品企业注册（首年）</td>
+            <td class="num">约 $500</td>
+            <td>含美代年费与注册办理。FDA 对食品注册与续期不收取任何费用，此价为服务费。</td>
+          </tr>
+          <tr>
+            <td>化妆品企业注册（首年）</td>
+            <td class="num">约 $1,240</td>
+            <td>含美代年费、设施注册与产品列名办理。FDA 对化妆品设施注册不收取费用，此价为服务费。</td>
+          </tr>
+          <tr>
+            <td>医疗器械：注册 ＋ 代理 ＋ 列名</td>
+            <td class="num">FDA 年费 $13,785<span class="tag">客户直付 FDA</span><br>服务费 [待确认]</td>
+            <td>FY2027（2026-10-01 至 2027-09-30）年度机构注册费，由 FDA 收取，不是我们的服务费。510(k) 不做，转介。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="hint">
+        口径说明：① FDA 注册本身不收费（食品／化妆品），收的是服务费；② 器械年费每年 10 月 1 日按财年调整，以 FDA 官网当期公布为准；③ 拿不准的价格一律标 [待确认]，不编数字；④ 最终服务范围与报价以书面报价单为准。
+      </p>
+    </div>
+  </section>
+
+  <section id="sla">
+    <div class="wrap">
+      <h2>响应时间</h2>
+      <p class="lede" style="margin-bottom:8px"><strong>24 小时内回复。</strong></p>
+      <p class="sub" style="margin-bottom:0">
+        咨询、邮件、函件转达，24 小时内给明确答复——不回"收到""在处理"这种空话。做不到，你可以拿着这句话来对。
+        函件转达与信息变更代报写进服务协议，不是口头承诺。
+      </p>
+    </div>
+  </section>
+
+  <section id="free">
+    <div class="wrap">
+      <h2>先免费查一次</h2>
+      <p class="sub">查完你自己判断要不要换，不换也没关系。两样都免费，不用先签约。</p>
+      <div class="grid">
+        <div class="card">
+          <h3>免费查注册状态</h3>
+          <p>给你注册号，我们查：注册状态是否 Active、续期日期是哪天、美代信息是否还是现在这家、这个地址在 FDA 数据库里关联了多少家企业。</p>
+        </div>
+        <div class="card">
+          <h3>免费自检清单</h3>
+          <p>按品类给你一张一页纸清单：该查哪几个字段、哪些材料要提前备、下一个窗口是哪天。照着查，自己就能做。</p>
+        </div>
+        <div class="card">
+          <h3>48 小时出一页纸</h3>
+          <p>查完写清楚：现在有没有效、风险在哪、什么时候之前必须处理。不收费，不推销。</p>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="#consult">填表，开始免费检查</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <p class="sub">每条都按 FDA 官网或 21 CFR 原文回答；拿不准的标出来，不编。</p>
+
+      <details>
+        <summary>多久能办完？</summary>
+        <div class="a">
+          <p>分品类看"制度日期"，不看承诺：食品续期窗口是偶数年 10 月 1 日到 12 月 31 日；器械年度注册与列名是每年 10 月 1 日到 12 月 31 日；化妆品设施注册每两年一次，锚点是你自己的初始注册日。</p>
+          <p>FDA 没有公开的统一办理时限，我们也不承诺"几天出号"；DUNS 由邓白氏分配管理，FDA 未规定办理周期。我们能承诺的是：24 小时内回复，进度以系统状态为准。</p>
+          <p class="src">依据：食品续期窗口与"更新≠续期" https://www.fda.gov/food/online-registration-food-facilities/food-facility-registration-user-guide-biennial-registration-renewal ｜器械窗口 https://www.fda.gov/medical-devices/device-registration-and-listing/when-register-and-list ｜化妆品两年一续 https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>要什么材料？</summary>
+        <div class="a">
+          <p><strong>食品：</strong>外国设施注册须提交美代的姓名、完整地址、电话号码和电子邮件地址，另需紧急联系电话与邮箱；注册需附 UFI（目前 FDA 认可 DUNS）。</p>
+          <p><strong>化妆品：</strong>外国设施须提交美代姓名、邮箱、电话（Form FDA 5066 第三节，均为必填项）；设施注册前须先取得 FEI。</p>
+          <p><strong>器械：</strong>须提交美代的名称、地址、电话，且一家外国机构只能指定一个美代；须先缴年费取得 PIN／PCN，再完成注册。</p>
+          <p class="src">依据：21 CFR §1.232(c) https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H/section-1.232 ｜Form FDA 5066 https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products/form-fda-5066-registration-cosmetic-product-facility ｜21 CFR §807.40 https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-807/subpart-B/section-807.40</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>续期窗口是哪天？错过了会怎样？</summary>
+        <div class="a">
+          <p><strong>食品：</strong>偶数年 10 月 1 日 00:01 至 12 月 31 日 23:59。未续期的，FDA 视为已过期并从你的账户中移除——不是"补办"，是重新办理。</p>
+          <p><strong>器械：</strong>每年 10 月 1 日至 12 月 31 日，即使信息没有任何变更也必须提交；列名同期复核。</p>
+          <p><strong>化妆品：</strong>每两年续期一次，续期日以初始注册日为准，没有统一续期季。</p>
+          <p class="src">依据：https://www.fda.gov/food/online-registration-food-facilities/food-facility-registration-user-guide-biennial-registration-renewal ｜https://www.fda.gov/medical-devices/device-registration-and-listing/when-register-and-list ｜https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>已经被列进 Import Alert 了，怎么办？</summary>
+        <div class="a">
+          <p>先看清三件事：是哪一条警示、你的企业或产品在不在该警示的红／黄名单上、这条警示查的是什么。机制叫 DWPE（拘留免检）：在红／黄名单上受约束，在绿名单上豁免，不在任何名单上不受该条警示约束。</p>
+          <p>受 DWPE 约束的产品申报进口，会被扣留并拒绝入境，除非进口商能向 FDA 举证推翻违规表象。举证与移除由企业／进口商主导，需要实质材料——<strong>我们不代劳，也不承诺结果。</strong></p>
+          <p class="src">依据：https://www.fda.gov/industry/actions-enforcement/import-alerts ｜移除流程 https://www.fda.gov/industry/import-alerts/removal-import-alert</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>你们和几百块一年的"美国地址"有什么区别？</summary>
+        <div class="a">
+          <p>差别只在出事那天：函件到了谁看、几小时内转、转给谁、写不写进合同。几百块那一档通常只提供"能填进系统的地址"，响应不写进合同。</p>
+          <p>我们的函件转达与 24 小时回复写进服务协议；你的美代就是我们，不转包。价格可以比，但要比同一件事。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="consult">
+    <div class="wrap">
+      <h2>免费咨询</h2>
+      <p class="sub">四项，一分钟。提交后 24 小时内回复；需要报价的，给书面报价，写清包含与不包含。</p>
+
+      <form id="lead-form" novalidate>
+        <div>
+          <label for="company">公司名</label>
+          <input id="company" name="company" type="text" autocomplete="organization" required placeholder="公司全称或品牌名">
+        </div>
+        <div>
+          <label for="category">产品类别</label>
+          <select id="category" name="category" required>
+            <option value="">请选择</option>
+            <option>食品</option>
+            <option>化妆品</option>
+            <option>医疗器械</option>
+            <option>其他 / 不确定</option>
+          </select>
+        </div>
+        <div>
+          <label for="contact">联系方式</label>
+          <input id="contact" name="contact" type="text" required placeholder="微信 / 手机 / 邮箱，任选其一">
+        </div>
+        <div>
+          <label for="question">想问什么</label>
+          <textarea id="question" name="question" required placeholder="例如：注册什么时候到期？现在这家美代靠不靠得住？货被扣了怎么办？"></textarea>
+        </div>
+        <div>
+          <button class="btn" type="submit" id="submit-btn">提交，24 小时内回复</button>
+        </div>
+        <div class="ok" id="ok">已收到，24 小时内回复。如需加急，可加微信 [待提供]。</div>
+        <div class="err" id="err">提交失败，请稍后重试；也可以直接加微信 [待提供]。</div>
+      </form>
+
+      <p class="hint">我们不会向你索要 FDA 账号、密码或验证码。需要截图时，请你自己截、自己打码。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>BetaBox LLC</strong>｜美国 FDA 注册代理｜布鲁克林实地办公｜微信：[待提供]｜不设公开电话</p>
+    <p>本页全部法规信息来源于美国食品药品监督管理局官方网站（www.fda.gov）及美国联邦法规电子库（www.ecfr.gov）。如 FDA 与任何其他美国政府来源存在差异，一律以 FDA 为准。凡 FDA 未作规定者，本页如实说明不存在该规定，不作推定。未采用任何商业机构、律所、行业协会或媒体的解读。本页不构成法律意见，不代表 FDA 官方认定，亦不对清关结果或注册结果作出任何保证。法规要求可能随时变更。</p>
+    <p>All regulatory information on this page is sourced from the official website of the U.S. Food and Drug Administration (www.fda.gov) and the Electronic Code of Federal Regulations (www.ecfr.gov). Where the FDA and any other U.S. government source differ, the FDA source prevails. Where the FDA has published no requirement, this page states so rather than implying one. No commercial, law-firm, industry-association or media interpretation has been relied upon. This page does not constitute legal advice, does not represent an official determination by the FDA, and does not guarantee customs clearance or registration outcomes.</p>
+    <p>© 2026 BetaBox LLC</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('lead-form');
+  var ok = document.getElementById('ok');
+  var err = document.getElementById('err');
+  var btn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    ok.style.display = 'none';
+    err.style.display = 'none';
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    var payload = {
+      company: form.company.value.trim(),
+      category: form.category.value,
+      contact: form.contact.value.trim(),
+      question: form.question.value.trim(),
+      _subject: '落地页咨询 · ' + form.company.value.trim() + ' · ' + form.category.value
+    };
+
+    btn.disabled = true;
+    btn.textContent = '提交中…';
+
+    fetch('https://formsubmit.co/ajax/info@christopherbu.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+      .then(function (res) {
+        if (res.ok && String(res.data.success) === 'true') {
+          form.reset();
+          ok.style.display = 'block';
+          ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          throw new Error('submit failed');
+        }
+      })
+      .catch(function () {
+        err.style.display = 'block';
+        err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = '提交，24 小时内回复';
+      });
+  });
+})();
+</script>
+</body>
+</html>
