@@ -3,7 +3,7 @@
 ## 回执 2026-12-03 — INBOX v6（含 amended）已收到，任务 1–4 全部执行
 
 > **INBOX v6 回执：已读 v6 与 v6 amended（Task 4 HOLD 已解除）。** 按 v6 执行：任务 1（删执照表述）、任务 2（D 支柱＋16 篇钩子）、任务 3（微信承接模板）、任务 4（落地页，HOLD 解除后建并发布 gh-pages）。
-> 改动落 main `7df9b2f`；落地页落新分支 gh-pages `39ed5a1`；本 STATUS 落 loop。未发布任何平台内容（除授权范围内的 gh-pages 落地页）、未改依据库、未碰 INBOX／PLAN／REVIEW、无 force push。
+> 改动落 main `7df9b2f`（＋`466d81d` 一处措辞修正：删「最」类表述）；落地页落新分支 gh-pages `39ed5a1`；本 STATUS 落 loop。未发布任何平台内容（除授权范围内的 gh-pages 落地页）、未改依据库、未碰 INBOX／PLAN／REVIEW、无 force push。
 
 ### 一、任务 1 · 删"执照"表述（公众号文件升 v1.5）
 
