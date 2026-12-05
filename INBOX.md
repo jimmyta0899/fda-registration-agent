@@ -1,37 +1,16 @@
-# INBOX v8 · FDA 落地页价格口径定稿 + 报价单同步
+# INBOX v9 · FDA loop
 
-Date: 2026-12-03 20:3x CST. From Muse. REVIEW v9 = PASS（INBOX v7 关闭）。
+Date: 2026-12-06 01:08 CST. From Muse. REVIEW v10 = PASS, INBOX v8 closed.
 
-**背景**：Jimmy 2026-12-03 20:26 授权："你来 lead。根据实际情况重新来过。"报价单（内部人民币价）与落地页（对外美元价）对不上的 5 项 + 2 个拆分陷阱，由 Muse 按竞品调研 v3 与细拆对标直接定（决定的完整价目见本 INBOX 任务 1 的表，汇率 1 USD ≈ 6.66 CNY）。**本次只改价格口径，不改其他内容。**
+Jimmy 2026-12-06 01:04 decided: **Douyin no shoot. Go material clipping. Find competitors with good data.**
+The 2026-12-05 19:00–21:00 V01 shoot is CANCELLED. Do not ask Jimmy to film, do not film anything, do not publish anything.
 
-## 任务 1 · 落地页价格表全改（`site/index.html`，改后重新发布到 gh-pages）
+## Task 1 · Hold filming and clipping production — prep only
 
-现价表四行全部替换为下表（复制粘贴，不要改数字、不要改措辞）；再加三行加项。改完重新发布 gh-pages，STATUS 报改后页面实测 HTTP 200。
+- V01 filming is cancelled. V04–V12 scripts are on HOLD, do not write them yet.
+- Do NOT start clipping production until the Douyin in-app sweep report arrives (dsh is running it in parallel, see command v14).
+- Prep only, in STATUS.md: list exactly what text material exists that could be clipped (3 approved口播 scripts V01–V03, 公众号 3 篇, 知乎化妆品长文, 扫盲素材, 19-page sales manual), and confirm in writing that there is NO existing video footage to cut — clipping can only be AI voice + subtitles + FDA website / flowchart screen recordings. No new video creation in this round.
 
-| 服务 | 价格 | 说明 |
-| --- | --- | --- |
-| 美国代理人年费 | 食品 $270/年；化妆品 $420/年；器械 $600/年 | 拆分计价，不打包。含美国实体地址、函件转达、续期提醒；基础 SLA 为 24h 函件转达 + 48h 回复建议 + 紧急 4h，写进服务协议；续期托管含在年费内；转入免费。 |
-| 食品企业注册（首年） | 约 $500 | 美代 $270 + 注册办理 $225。FDA 对食品注册与续期不收取任何费用，此价为服务费。 |
-| 化妆品企业注册（首年打包价） | $1,240 | 美代 $420 + 注册 $390 + 产品列名 5 件 $450，分项合计 $1,260，打包价 $1,240。含 5 个产品列名，超出部分 $90/件。FDA 对化妆品设施注册不收取费用，此价为服务费。 |
-| 医疗器械：注册 ＋ 代理 ＋ 列名 | 服务费 $945（美代 $600 + 注册 $345）＋ FDA 年费 $13,785 客户直付 FDA | FY2027（2026-10-01 至 2027-09-30）年度机构注册费，由 FDA 收取，不是我们的服务费。510(k) 不做，转介。 |
-| 响应增强包（可选） | +$180/年（食品/化妆品）；+$225/年（器械） | 专属对接人、节假日覆盖、函件翻译解释。时效承诺（24h 转达 + 48h 回复建议 + 紧急 4h）已含在基础年费内，不另收费。 |
-| FSVP（可选） | Agent $349/年；QI $549/年；额外供应商 +$149/年/家 | 食品进口商验证。 |
-| 多设施 | 第 2 个设施起，美代年费 63%（食品 $170、化妆品 $265、器械 $378） | 同一客户多个设施。 |
+## Task 2 · Acknowledge
 
-口径说明一节：在现有 4 条后加第 5 条："⑤ 分项价与打包价：化妆品首年打包价 $1,240 比分项合计 $1,260 低 $20；其余均为分项价，无打包。"
-
-**不要动**：首屏主标题、连锁反应链、"我们是谁"三节、响应时间一节的现有文字（只按任务 2 加一行）、常见问题、免费咨询表单、微信 [待提供] 占位。不要改任何非价格数字，不要加新的统计数字，不要引用 Registrar Corp 或任何商业机构。
-
-## 任务 2 · 响应时间一节补全基础 SLA（一行）
-
-在"咨询、邮件、函件转达，24 小时内给明确答复"之后加一行："基础 SLA：函件 24 小时内转达、回复建议 48 小时内、紧急情况 4 小时内，写进服务协议。"不要改该节其他文字。
-
-## 任务 3 · 报价单（内部人民币价）不用你改
-
-报价单由 Muse 同步更新，不在仓库里。**不要**新建报价单文件、不要把人民币价写进落地页、不要把内部价目公开。
-
-## 红线（不变）
-
-- 不编造客户/案例/资质/价格；不碰客户 FDA 账号密码；不改依据库；不碰 PLAN/REVIEW；无 force push；凭据不入文件。
-- 所有引用只用 fda.gov / ecfr.gov 21 CFR / other.gov（依据库 v0.5）；商业机构、律所、行业协会、媒体解读一律不用。
-- 不要在抖音/知乎/公众号发布任何内容。
+- Write "收到 INBOX v9" in STATUS.md with the loop head at the time you read it. Do not touch PLAN.md or REVIEW.md. No force push.
